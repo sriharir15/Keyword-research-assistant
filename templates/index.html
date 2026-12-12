@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Keyword Research Assistant</title>
+<style>
+  :root{
+    --bg:#f6f7fb; --card:#fff; --ink:#1b1f2a; --muted:#6b7280; --line:#e5e7eb;
+    --brand:#4f46e5; --info:#3b82f6; --comm:#f59e0b; --trans:#10b981; --nav:#8b5cf6;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+  header{background:linear-gradient(120deg,#312e81,#4f46e5);color:#fff;padding:28px 24px}
+  header h1{margin:0;font-size:24px}
+  header p{margin:4px 0 0;opacity:.85}
+  main{max-width:1180px;margin:0 auto;padding:20px 16px 60px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:18px}
+  h2{font-size:17px;margin:0 0 12px}
+  form{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}
+  label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:4px;text-transform:uppercase;letter-spacing:.04em}
+  input,textarea,select{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff}
+  input:focus,textarea:focus,select:focus{outline:2px solid #c7d2fe;border-color:var(--brand)}
+  .wide{grid-column:1/-1}
+  .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  button,.btn{background:var(--brand);color:#fff;border:0;padding:10px 18px;border-radius:8px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block}
+  button:hover,.btn:hover{background:#4338ca}
+  .btn.ghost{background:#eef2ff;color:var(--brand)}
+  .btn.ghost:hover{background:#e0e7ff}
+  .error{color:#b91c1c;background:#fef2f2;border:1px solid #fecaca;padding:10px 12px;border-radius:8px;margin-bottom:12px}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+  .stat b{display:block;font-size:22px}
+  .stat span{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+  .intent-bar{display:flex;height:26px;border-radius:7px;overflow:hidden;margin:6px 0 10px}
+  .intent-bar div{color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center;white-space:nowrap}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+  .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+  table{border-collapse:collapse;width:100%;font-size:14px}
+  th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+  th{font-size:12px;text-transform:uppercase;color:var(--muted);letter-spacing:.04em;cursor:pointer;user-select:none;position:sticky;top:0;background:#fff}
+  th:hover{color:var(--brand)}
+  td.num,th.num{text-align:right}
+  .scroll{max-height:560px;overflow:auto;border:1px solid var(--line);border-radius:8px}
+  .pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600;color:#fff}
+  .tier-High{color:#047857;font-weight:700}.tier-Medium{color:#b45309}.tier-Low{color:#6b7280}
+  .score{display:inline-block;min-width:44px;padding:2px 8px;border-radius:6px;background:#eef2ff;color:var(--brand);font-weight:700;text-align:center}
+  .up{color:#047857}.down{color:#b91c1c}.flat{color:var(--muted)}
+  .clusters{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+  .cluster{border:1px solid var(--line);border-radius:10px;padding:12px;border-top:4px solid var(--brand)}
+  .cluster h3{margin:0 0 4px;font-size:15px}
+  .cluster small{color:var(--muted)}
+  .cluster ul{margin:8px 0 0;padding-left:18px;font-size:13px}
+  .filters{display:flex;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+  .filters input{max-width:260px}.filters select{max-width:180px}
+  .muted{color:var(--muted);font-size:13px}
+  footer{color:var(--muted);font-size:12px;text-align:center;margin-top:30px}
+  @media(max-width:760px){form{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>AI Keyword Research Assistant</h1>
+  <p>Seed expansion · search-intent classification · difficulty &amp; priority scoring · clustering · competitor gaps</p>
+</header>
+<main>
+  <section class="card">
+    <h2>Research</h2>
+    <div id="error" class="error" hidden></div>
+    <form id="form">
+      <div>
+        <label for="seeds">Seed keyword(s) — comma separated, up to 5</label>
+        <input id="seeds" name="seeds" placeholder="e.g. machine learning, email marketing" autocomplete="off">
+      </div>
+      <div>
+        <label for="clusters">Clusters</label>
+        <select id="clusters">
+          <option value="">Auto (silhouette)</option>
+          <option>3</option><option>4</option><option>5</option><option>6</option><option>8</option>
+        </select>
+      </div>
+      <div style="align-self:end"><button type="submit" id="go">Research keywords</button></div>
+      <div class="wide">
+        <label for="topic">…or describe your topic (keywords are extracted with NLP when no seed is given)</label>
+        <textarea id="topic" rows="2" placeholder="We build project management software for remote teams that need task tracking and time tracking."></textarea>
+      </div>
+      <div class="wide">
+        <label for="competitor">Competitor keywords or page text (optional — finds gaps)</label>
+        <input id="competitor" placeholder="e.g. seo audit, link building, backlink checker">
+      </div>
+    </form>
+  </section>
+
+  <div id="results" hidden>
+    <div class="stats" id="stats" style="margin-bottom:18px"></div>
+
+    <section class="card">
+      <h2>Search intent distribution</h2>
+      <div class="intent-bar" id="intentBar"></div>
+      <div class="legend" id="intentLegend"></div>
+    </section>
+
+    <section class="card">
+      <div class="row" style="justify-content:space-between;margin-bottom:10px">
+        <h2 style="margin:0">Keywords <span class="muted" id="count"></span></h2>
+        <div class="row">
+          <a class="btn ghost" id="dlCsv" href="#">Download CSV</a>
+          <a class="btn ghost" id="dlXlsx" href="#">Download Excel</a>
+        </div>
+      </div>
+      <div class="filters">
+        <input id="q" placeholder="Filter keywords…">
+        <select id="fIntent">
+          <option value="">All intents</option><option>informational</option><option>commercial</option>
+          <option>transactional</option><option>navigational</option>
+        </select>
+        <select id="fTier"><option value="">All priorities</option><option>High</option><option>Medium</option><option>Low</option></select>
+      </div>
+      <div class="scroll">
+        <table id="table">
+          <thead><tr>
+            <th data-k="keyword">Keyword</th><th data-k="intent">Intent</th><th data-k="content_type">Content type</th>
+            <th class="num" data-k="search_volume">Volume</th><th class="num" data-k="difficulty">Difficulty</th>
+            <th class="num" data-k="cpc">CPC</th><th data-k="trend_change_pct">Trend</th>
+            <th data-k="serp_features">SERP features</th>
+            <th class="num" data-k="priority_score">Priority</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Keyword clusters (TF-IDF + K-Means)</h2>
+      <div class="clusters" id="clusterList"></div>
+    </section>
+
+    <section class="card" id="compCard" hidden>
+      <h2>Competitor gap analysis</h2>
+      <p class="muted" id="compSummary"></p>
+      <div class="scroll"><table id="compTable"><thead><tr><th>Gap keyword</th><th>Intent</th><th class="num">Volume</th><th class="num">Difficulty</th><th class="num">Priority</th></tr></thead><tbody></tbody></table></div>
+    </section>
+  </div>
+  <footer>Volume, difficulty, CPC and trend values are deterministic heuristic estimates, not live search data.</footer>
+</main>
+
+<script>
+const COLORS = {informational:'var(--info)',commercial:'var(--comm)',transactional:'var(--trans)',navigational:'var(--nav)'};
+const $ = s => document.querySelector(s);
+let DATA = null, sortKey = 'priority_score', sortDir = -1;
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = n => Number(n).toLocaleString();
+
+function spark(series){
+  const w=70,h=20, max=Math.max(...series), min=Math.min(...series), r=(max-min)||1;
+  const pts=series.map((v,i)=>`${(i/(series.length-1)*w).toFixed(1)},${(h-2-(v-min)/r*(h-4)).toFixed(1)}`).join(' ');
+  return `<svg width="${w}" height="${h}" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="#6366f1" stroke-width="1.6"/></svg>`;
+}
+
+$('#form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const err = $('#error'); err.hidden = true;
+  const btn = $('#go'); btn.disabled = true; btn.textContent = 'Researching…';
+  try {
+    const res = await fetch('/api/research', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({
+        seeds: $('#seeds').value, topic: $('#topic').value,
+        clusters: $('#clusters').value, competitor: $('#competitor').value
+      })
+    });
+    const json = await res.json();
+    if(!res.ok) throw new Error(json.error || 'Request failed');
+    DATA = json; render();
+  } catch(ex){ err.textContent = ex.message; err.hidden = false; }
+  finally { btn.disabled = false; btn.textContent = 'Research keywords'; }
+});
+
+function render(){
+  const d = DATA, s = d.stats;
+  $('#results').hidden = false;
+  $('#stats').innerHTML = [
+    ['Keywords', s.total_keywords], ['Avg difficulty', s.avg_difficulty+'/100'],
+    ['Total volume', fmt(s.total_volume)], ['Avg priority', s.avg_priority+'/100'],
+    ['Clusters', d.clusters.length]
+  ].map(([k,v]) => `<div class="stat"><b>${esc(v)}</b><span>${k}</span></div>`).join('');
+
+  const total = s.total_keywords;
+  const order = ['informational','commercial','transactional','navigational'];
+  $('#intentBar').innerHTML = order.filter(i=>d.intent_distribution[i]).map(i => {
+    const n = d.intent_distribution[i], pct = (100*n/total);
+    return `<div style="width:${pct}%;background:${COLORS[i]}" title="${i}: ${n}">${pct>=8?pct.toFixed(0)+'%':''}</div>`;
+  }).join('');
+  $('#intentLegend').innerHTML = order.filter(i=>d.intent_distribution[i]).map(i =>
+    `<span><span class="dot" style="background:${COLORS[i]}"></span>${i} (${d.intent_distribution[i]})</span>`).join('');
+
+  const qs = new URLSearchParams({seeds: d.seeds.join(','), clusters: $('#clusters').value});
+  $('#dlCsv').href = '/export/csv?' + qs; $('#dlXlsx').href = '/export/xlsx?' + qs;
+
+  $('#clusterList').innerHTML = d.clusters.map(c => `
+    <div class="cluster" style="border-top-color:${COLORS[c.dominant_intent]}">
+      <h3>Cluster ${c.id}: ${esc(c.label)}</h3>
+      <small>${c.count} keywords · vol ${fmt(c.total_volume)} · diff ${c.avg_difficulty} · prio ${c.avg_priority}<br>Suggested: ${esc(c.content_hub)}</small>
+      <ul>${c.top_keywords.map(k=>`<li>${esc(k)}</li>`).join('')}</ul>
+    </div>`).join('');
+
+  const cp = d.competitor;
+  $('#compCard').hidden = !cp;
+  if(cp){
+    $('#compSummary').textContent = `${cp.competitor_keywords} competitor keywords · you already cover ${cp.coverage_pct}% · ${cp.gaps.length} gap keywords listed`;
+    $('#compTable tbody').innerHTML = cp.gaps.map(g => `<tr><td>${esc(g.keyword)}</td><td>${g.intent}</td>
+      <td class="num">${fmt(g.search_volume)}</td><td class="num">${g.difficulty}</td><td class="num"><span class="score">${g.priority_score}</span></td></tr>`).join('')
+      || '<tr><td colspan="5">No gaps - all competitor keywords are already covered.</td></tr>';
+  }
+  drawTable();
+}
+
+function drawTable(){
+  if(!DATA) return;
+  const q = $('#q').value.toLowerCase(), fi = $('#fIntent').value, ft = $('#fTier').value;
+  let rows = DATA.keywords.filter(r => (!q || r.keyword.includes(q)) && (!fi || r.intent===fi) && (!ft || r.priority_tier===ft));
+  rows.sort((a,b) => {
+    const x=a[sortKey], y=b[sortKey];
+    return (typeof x==='number' ? x-y : String(x).localeCompare(String(y))) * sortDir;
+  });
+  $('#count').textContent = `(${rows.length} of ${DATA.keywords.length})`;
+  $('#table tbody').innerHTML = rows.map(r => {
+    const cls = r.trend==='rising'?'up':r.trend==='declining'?'down':'flat';
+    const arrow = r.trend==='rising'?'▲':r.trend==='declining'?'▼':'■';
+    return `<tr>
+      <td><b>${esc(r.keyword)}</b></td>
+      <td><span class="pill" style="background:${COLORS[r.intent]}">${r.intent}</span> <span class="muted">${r.intent_confidence}%</span></td>
+      <td>${esc(r.content_type)}</td>
+      <td class="num">${fmt(r.search_volume)}</td><td class="num">${r.difficulty}</td><td class="num">$${r.cpc.toFixed(2)}</td>
+      <td class="${cls}">${spark(r.trend_series)} ${arrow} ${r.trend_change_pct>0?'+':''}${r.trend_change_pct}%</td>
+      <td class="muted">${esc(r.serp_features)}</td>
+      <td class="num"><span class="score">${r.priority_score}</span> <span class="tier-${r.priority_tier}">${r.priority_tier}</span></td>
+    </tr>`;
+  }).join('');
+}
+
+document.querySelectorAll('th[data-k]').forEach(th => th.addEventListener('click', () => {
+  const k = th.dataset.k;
+  sortDir = (sortKey===k) ? -sortDir : -1; sortKey = k; drawTable();
+}));
+['#q','#fIntent','#fTier'].forEach(id => $(id).addEventListener('input', drawTable));
+</script>
+</body>
+</html>
