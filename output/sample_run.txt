@@ -1,0 +1,102 @@
+AI Keyword Research Assistant
+================================================================
+Found 72 keyword variations
+================================================================
+KEYWORD RESEARCH REPORT
+================================================================
+
+Seed keyword(s) : machine learning
+Generated       : December 12, 2026
+
+OVERALL STATISTICS
+  Total keywords       : 72
+  Average difficulty   : 42.3/100
+  Total search volume  : 249,020
+  Average volume       : 3,458
+  Average priority     : 48.1/100
+
+SEARCH INTENT DISTRIBUTION
+  Informational  :  42 (58.3%)
+  Commercial     :  13 (18.1%)
+  Transactional  :  12 (16.7%)
+  Navigational   :   5 (6.9%)
+
+TOP 10 PRIORITY KEYWORDS
+ 1. machine learning for marketers
+    Volume: 2,930/mo | Difficulty: 11/100 | CPC: $1.61
+    Intent: Informational (30%) | Content: Blog Post
+    Trend: rising (+34.4%) | SERP: Featured Snippet, People Also Ask
+    Priority: 60.7/100 [High]
+ 2. machine learning meaning
+    Volume: 5,810/mo | Difficulty: 23/100 | CPC: $1.48
+    Intent: Informational (88%) | Content: Blog Post (Definition)
+    Trend: stable (+7.5%) | SERP: Featured Snippet, People Also Ask
+    Priority: 59.4/100 [High]
+ 3. learn machine learning
+    Volume: 11,690/mo | Difficulty: 35/100 | CPC: $1.39
+    Intent: Informational (75%) | Content: Blog Post
+    Trend: stable (+1.4%) | SERP: Featured Snippet, People Also Ask
+    Priority: 58.2/100 [High]
+ 4. machine learning tutorial
+    Volume: 6,790/mo | Difficulty: 30/100 | CPC: $1.47
+    Intent: Informational (88%) | Content: Tutorial
+    Trend: declining (-9.7%) | SERP: Video Carousel, Featured Snippet, People Also Ask
+    Priority: 57.4/100 [High]
+ 5. machine learning examples
+    Volume: 3,460/mo | Difficulty: 22/100 | CPC: $0.41
+    Intent: Informational (75%) | Content: Examples Roundup
+    Trend: rising (+14.3%) | SERP: Image Pack, Featured Snippet, People Also Ask
+    Priority: 56.2/100 [High]
+ 6. guide to machine learning
+    Volume: 3,390/mo | Difficulty: 22/100 | CPC: $0.41
+    Intent: Informational (88%) | Content: Blog Post
+    Trend: declining (-33.3%) | SERP: Featured Snippet, People Also Ask
+    Priority: 56.1/100 [High]
+ 7. what is machine learning
+    Volume: 1,060/mo | Difficulty: 10/100 | CPC: $1.95
+    Intent: Informational (88%) | Content: Blog Post (Definition)
+    Trend: rising (+27.3%) | SERP: Featured Snippet (Definition), Knowledge Panel, People Also Ask
+    Priority: 56.0/100 [High]
+ 8. updated machine learning
+    Volume: 3,060/mo | Difficulty: 21/100 | CPC: $0.43
+    Intent: Informational (30%) | Content: Blog Post
+    Trend: rising (+32.7%) | SERP: Featured Snippet, People Also Ask
+    Priority: 55.9/100 [High]
+ 9. machine learning for students
+    Volume: 1,540/mo | Difficulty: 13/100 | CPC: $0.55
+    Intent: Informational (30%) | Content: Blog Post
+    Trend: stable (-0.3%) | SERP: Featured Snippet, People Also Ask
+    Priority: 55.6/100 [High]
+10. machine learning templates
+    Volume: 2,930/mo | Difficulty: 25/100 | CPC: $1.75
+    Intent: Informational (62%) | Content: Template Library
+    Trend: rising (+21.0%) | SERP: Featured Snippet, People Also Ask
+    Priority: 55.2/100 [High]
+
+KEYWORD CLUSTERS
+  Cluster 1: learning, use, examples (informational)  - 42 keywords
+    Total volume: 153,890 | Avg difficulty: 31.2 | Avg priority: 49.6 | Suggested content: Blog Post
+    e.g. machine learning for marketers; machine learning meaning; learn machine learning
+  Cluster 2: price, deal, cost (transactional)  - 12 keywords
+    Total volume: 42,160 | Avg difficulty: 72.6 | Avg priority: 45.5 | Suggested content: Product Page
+    e.g. discount machine learning; machine learning price; machine learning coupon
+  Cluster 3: best, alternative, rating (commercial)  - 13 keywords
+    Total volume: 33,600 | Avg difficulty: 56.5 | Avg priority: 44.9 | Suggested content: Listicle
+    e.g. alternative to machine learning; machine learning rating; machine learning comparison
+  Cluster 4: login, official, dashboard (navigational)  - 5 keywords
+    Total volume: 19,370 | Avg difficulty: 25.8 | Avg priority: 49.9 | Suggested content: Homepage
+    e.g. machine learning login; machine learning sign up; machine learning portal
+
+RECOMMENDATIONS
+  * Start with 'High' tier keywords (priority >= 55): best volume/difficulty balance.
+  * Use informational keywords for blog/how-to content that builds topical authority.
+  * Map commercial keywords to comparison/review pages and transactional ones to product pages.
+  * Build one pillar page per cluster and link the supporting keywords to it.
+  * Prioritise 'rising' trend keywords; refresh year-based content every year.
+
+NOTE: volume / difficulty / CPC / trend are heuristic estimates, not live search data.
+
+COMPETITOR GAP ANALYSIS
+  Competitor keywords: 3 | coverage: 33.3%
+  GAP   54.7  deep learning  (informational)
+  GAP   52.7  neural networks  (informational)
